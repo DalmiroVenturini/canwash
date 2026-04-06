@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Mando | Can Wash</title>
+    <style>
+        /* Reset y Variables Corporativas de Misión */
+        :root {
+            --space-dark: #01040a;
+            --neon-blue: #3b82f6;
+            --neon-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--space-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Fondo espacial con sutil estela de estrellas y nebulosa */
+            background-image: radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15), transparent 25%),
+                              radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15), transparent 25%),
+                              url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2" viewBox="0 0 2 2"><circle cx="1" cy="1" r="0.5" fill="white" fill-opacity="0.1"/></svg>');
+        }
+
+        /* Contenedor Principal */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* Cabecera con Logo */
+        header { padding: 40px 0; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo-canwash { max-width: 140px; height: auto; }
+
+        /* Estilo de Botones Duales */
+        .btn-group { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .btn-dueño {
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-operarios {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5); }
+
+        /* Secciones */
+        section { padding: 120px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-text { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 40px; max-width: 850px; }
+
+        /* Hero Section */
+        /* Estilo de la tipografía gigante con efecto tornasolado */
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 0.95;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            /* Efecto Degradado (Tornasolado) */
+            background: linear-gradient(to right, #22d3ee, #3b82f6, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Estilo Glassmorphism Pro para el mensaje principal */
+        .hero-potenciado {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #f8fafc;
+            margin: 60px auto 40px auto;
+            max-width: 850px;
+            padding: 24px 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px -10px rgba(59, 130, 246, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            line-height: 1.6;
+        }
+
+        .hero-potenciado span.highlight {
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* Grid para características */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px;
+            transition: border 0.3s;
+        }
+        .card:hover { border-color: var(--neon-blue); }
+        .card h3 { font-size: 1.5rem; margin-bottom: 18px; color: var(--neon-blue); }
+        .card p { color: var(--text-muted); font-size: 1rem; }
+
+        /* Tarjetas de Métricas con Acento */
+        .metric-card { border-left: 4px solid; }
+
+        /* En la sección @media (max-width: 768px) asegurate de que quede así: */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 2rem; }
+            .hero-potenciado { font-size: 1.1rem; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <img src="logo_square_canwash.png" alt="Can Wash Logo" style="max-width: 180px; height: auto;">
+        </div>
+    </header>
+
+    <div class="container" style="text-align: center;">
+        <section class="hero">
+            <h1>Can Wash - NEW ERA</h1>
+    
+            <p class="hero-potenciado">
+                La infraestructura definitiva para la <span class="highlight">gestión estratégica</span> de tu negocio.<br>
+                Monitoreo en línea y ejecución operativa unificadas en <span class="highlight">un solo ecosistema</span>.
+            </p>
+
+       <section style="text-align: center;">
+            <h2 class="section-title">¿Es la gestión del negocio escalable?</h2>
+            <p class="section-text" style="margin: 0 auto 30px auto; text-align: center;">
+                Actualmente, Can Wash opera con una latencia en los datos que limita la escalabilidad del negocio.<br>
+                Administrar múltiples sucursales con herramientas ineficientes genera tres puntos críticos de falla:
+            </p>
+            
+            <div style="max-width: 800px; margin: 0 auto; text-align: left; color: var(--text-muted); font-size: 1.15rem; background: rgba(255,255,255,0.02); padding: 30px; border-radius: 12px; border-left: 4px solid #ef4444;">
+                <p style="margin-bottom: 16px;">
+                    <strong style="color: #f8fafc;">1. Control de Caja Ciego:</strong> Depender de mensajes fragmentados o planillas de papel para reportar la recolección de monedas y billetes crea un desfase contable crítico. La gerencia no conoce la liquidez en tiempo real.
+                </p>
+                <p style="margin-bottom: 16px;">
+                    <strong style="color: #f8fafc;">2. Nula Trazabilidad de Egresos:</strong> Los gastos pagados con efectivo de la recaudación difuminan el flujo de caja, transformando el cierre de mes en una tarea propensa a errores y fugas.
+                </p>
+                <p>
+                    <strong style="color: #f8fafc;">3. Auditoría Reactiva:</strong> Las horas de alto valor gerencial se consumen cruzando datos históricos en Excel para detectar discrepancias del pasado, en lugar de proyectar la expansión de la empresa.
+                </p>
+            </div>
+            
+            <p class="section-text" style="margin: 30px auto 0; font-weight: 600; color: #f8fafc;">
+                Para escalar a 10, 20 o 50 sucursales, la captura del dato debe automatizarse en el punto de origen.
+            </p>
+        </section>
+
+        <section style="text-align: center;">
+            <h2 class="section-title">Nuestra Propuesta de Ingeniería</h2>
+            <div class="grid">
+                <div class="card metric-card" style="border-color: var(--neon-blue);">
+                    <h3>Infraestructura de Almacenamiento Robusta (Data Base)</h3>
+                    <p>Arquitectura centralizada en la nube. Cada movimiento genera un registro trazable y estructurado, garantizando la integridad, seguridad y disponibilidad total de la información de tu empresa 24/7.</p>
+                </div>
+                <div class="card metric-card" style="border-color: var(--neon-purple);">
+                    <h3>Centro de Mando (Web Dashboard)</h3>
+                    <p>Tu panel de control estratégico. Convertí datos crudos en inteligencia de negocio al instante. Monitorizá tendencias, auditá egresos y tomá decisiones precisas desde donde estés.</p>
+                </div>
+                <div class="card metric-card" style="border-color: var(--accent-green);">
+                    <h3>Terminal Operativa (Mobile App)</h3>
+                    <p>Interfaz optimizada para el trabajo de los operarios. Estandariza la captura de recaudaciones y egresos in situ. Al cargar el dato en el punto de origen, eliminamos la doble digitación y reducimos a cero los errores de transcripción.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="text-align: center;">
+            <h2 class="section-title">Entorno de Pruebas (Sandbox)</h2>
+            <p class="section-text" style="margin: 0 auto 40px;">Explorá la infraestructura en tiempo real. Accedé al Centro de Mando gerencial o simulá una carga de datos en la App de recorridas desde tu móvil.</p>
+            
+            <div class="btn-group" style="margin-top: 0;">
+                <a href="https://dvconsulting.retool.com/apps/690b1dce-2bb3-11f1-8921-fb74ca29f3ad/Can%20Wash%20Management%20/page1" target="_blank" class="btn btn-dueño">Acceder al Dashboard Estratégico</a>
+                <a href="https://dvconsulting.retool.com/mobile/apps/b42c7de6-2aa7-11f1-9576-976a0835328e?tab=homeScreen" target="_blank" class="btn btn-operarios">Abrir App de Recorridas</a>
+            </div>
+        </section>
+
+        <section style="text-align: center; border-bottom: none; padding: 120px 0;">
+            <div class="container" style="max-width: 800px; margin: 0 auto; padding: 0;">
+                <p class="section-text" style="margin: 0 auto 40px;">La infraestructura técnica está lista para el despliegue.</p>
+                <h2 class="section-title">NEXT STEP</h2>
+            <div class="cta-section" style="text-align: center; padding: 20px;">
+                <a href="https://wa.me/543434611601?text=Dalmiro%2C%20aprobamos%20la%20arquitectura.%20Iniciemos%20el%20despliegue%20de%20la%20flota%20Can%20Wash." target="_blank" class="btn btn-dueño">Programar Despliegue Técnico</a>
+            </div>
+        </section>
+    </div>
+         
+
+</body>
+</html>
